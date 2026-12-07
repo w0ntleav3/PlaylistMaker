@@ -1,17 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Base.Theme.PlaylistMaker" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- цвета, которые будем использовать через ?attr/ -->
-        <item name="colorBackground">@color/colorBackground</item>
-        <item name="colorBackgroundMain">@color/colorBackgroundMain</item>
-        <item name="android:windowBackground">@color/colorBackground</item>
-        <item name="colorSurface">@color/colorBackground</item>
-
-        <item name="colorText">@color/colorText</item>
-        <item name="colorTextSecondary">@color/colorTextSecondary</item>
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorButtonText">@color/colorButtonTextMain</item>
+<resources>
+    <style name="Theme.PlaylistMaker" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">#F7F9F0</item>
+        <item name="android:colorAccent">#426900</item>
     </style>
-
-    <style name="Theme.PlaylistMaker" parent="Base.Theme.PlaylistMaker" />
 </resources>

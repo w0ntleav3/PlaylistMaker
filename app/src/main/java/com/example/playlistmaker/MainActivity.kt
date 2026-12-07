@@ -1,36 +1,19 @@
 package com.example.playlistmaker
 
-import android.content.Intent
 import android.os.Bundle
-import android.view.View
-import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.app.AppCompatDelegate
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import com.example.playlistmaker.ui.MusicViewModel
+import com.example.playlistmaker.ui.PlaylistApp
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : ComponentActivity() {
+    private val model: MusicViewModel by viewModel()
+
     override fun onCreate(savedInstanceState: Bundle?) {
-
-
-        val prefs = getSharedPreferences("settings", MODE_PRIVATE)
-        val isNight = prefs.getBoolean("night_mode", false)
-        AppCompatDelegate.setDefaultNightMode(
-            if (isNight) AppCompatDelegate.MODE_NIGHT_YES
-            else AppCompatDelegate.MODE_NIGHT_NO
-        )
-
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
-
-        findViewById<View>(R.id.btn_settings).setOnClickListener {
-            startActivity(Intent(this, SettingsActivity::class.java))
-        }
-
-        findViewById<View>(R.id.btn_search).setOnClickListener {
-            startActivity(Intent(this, SearchActivity::class.java))
-        }
-
-        findViewById<View>(R.id.btn_library).setOnClickListener {
-            startActivity(Intent(this, MediaActivity::class.java))
-        }
-
+        enableEdgeToEdge()
+        setContent { PlaylistApp(model) }
     }
 }

@@ -2,13 +2,10 @@ package com.example.playlistmaker
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.google.gson.annotations.SerializedName
-import java.io.Serializable
 
 @Entity(tableName = "favorite_tracks_table")
 data class Track(
-    @PrimaryKey
-    val trackId: Long,
+    @PrimaryKey val trackId: Long,
     val trackName: String,
     val artistName: String,
     val trackTimeMillis: Long?,
@@ -17,17 +14,9 @@ data class Track(
     val releaseDate: String?,
     val primaryGenreName: String?,
     val country: String?,
-
-    @SerializedName("previewUrl")
     val previewUrl: String?,
-
-
-    val addTime: Long = System.currentTimeMillis()
-) : Serializable {
-    fun getCoverArtwork(): String = artworkUrl100.replaceAfterLast('/', "512x512bb.jpg")
+    val addTime: Long = System.currentTimeMillis(),
+) {
+    fun getCoverArtwork(): String =
+        if (artworkUrl100.isBlank()) "" else artworkUrl100.replaceAfterLast('/', "512x512bb.jpg")
 }
-
-data class SearchResponse(
-    val resultCount: Int,
-    val results: List<Track>
-)

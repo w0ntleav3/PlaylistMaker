@@ -1,8 +1,8 @@
 package com.example.playlistmaker.utils
 
-import java.text.SimpleDateFormat
-import java.util.*
+import java.util.Locale
 
 fun formatTrackTime(ms: Long?): String {
-    return SimpleDateFormat("mm:ss", Locale.getDefault()).format(ms)
+    val seconds = (ms ?: 0L).coerceAtLeast(0L) / 1000
+    return String.format(Locale.getDefault(), "%d:%02d", seconds / 60, seconds % 60)
 }

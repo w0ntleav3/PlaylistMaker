@@ -10,11 +10,9 @@ import com.example.playlistmaker.Track
 @Dao
 interface FavoriteTracksDao {
 
-    @Insert(onConflict = OnConflictStrategy.Companion.REPLACE)
-    suspend fun insertTrack(track: Track)
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insertTrack(track: Track)
 
-    @Delete
-    suspend fun deleteTrack(track: Track)
+    @Delete suspend fun deleteTrack(track: Track)
 
     @Query("SELECT * FROM favorite_tracks_table ORDER BY addTime DESC")
     suspend fun getFavoriteTracks(): List<Track>
